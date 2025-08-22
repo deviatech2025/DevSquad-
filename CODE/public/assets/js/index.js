@@ -228,7 +228,7 @@ analyzerForm.addEventListener('submit', (e) => {
 
   // --- 2. Appel à votre backend avec l'API Fetch ---
   // C'est ici que la simulation est remplacée par un véritable appel réseau.
-  fetch('', { // L'URL de VOTRE propre serveur backend qui fera le pont.
+  fetch('../../../api/analyse.php', { // L'URL de VOTRE propre serveur backend qui fera le pont.
     method: 'POST', // On utilise la méthode POST car on envoie des données (l'URL).
     headers: {
       // On précise que le corps de la requête est au format JSON.
