@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Link-Shield | Sécurisez Chaque Clic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/index.css" />
+  </head>
+
+  <body class="text-gray-800">
+    <!-- En-tête -->
+    <header
+      id="header"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+    >
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <div class="flex items-center space-x-2">
+          <i data-lucide="shield-check" class="text-[#00B4D8] w-8 h-8"></i>
+          <span class="text-2xl font-bold text-[#023E8A]">Link-Shield</span>
+        </div>
+        <nav class="hidden md:flex items-center space-x-8">
+          <a
+            href="#features"
+            class="text-gray-600 hover:text-[#0077B6] transition"
+            >Fonctionnalités</a
+          >
+          <a
+            href="#how-it-works"
+            class="text-gray-600 hover:text-[#0077B6] transition"
+            >Comment ça marche</a
+          >
+          <a
+            href="#"
+            id="open-login"
+            class="bg-[#0077B6] text-white px-5 py-2 rounded-full hover:bg-[#023E8A] transition shadow-lg hover:shadow-xl"
+            >Commencer</a
+          >
+        </nav>
+        <button
+          id="menu-button"
+          aria-label="btn"
+          class="md:hidden text-[#023E8A]"
+        >
+          <i data-lucide="menu" class="w-7 h-7"></i>
+        </button>
+      </div>
+      <nav
+        id="mobile-menu"
+        class="md:hidden bg-white/90 backdrop-blur-sm shadow-lg"
+      >
+        <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+          <a
+            href="#features"
+            class="text-gray-600 hover:text-[#0077B6] transition"
+            >Fonctionnalités</a
+          >
+          <a
+            href="#how-it-works"
+            class="text-gray-600 hover:text-[#0077B6] transition"
+            >Comment ça marche</a
+          >
+          <a
+            href="#"
+            id="open-login-mobile"
+            class="bg-[#0077B6] text-white px-5 py-2 rounded-full hover:bg-[#023E8A] transition shadow-lg hover:shadow-xl text-center"
+            >Commencer</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Section Héro avec Analyseur Instantané -->
+      <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-blue-50 to-white"
+        ></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+          <h1
+            class="text-4xl md:text-6xl lg:text-7xl font-black text-[#023E8A] mb-6 leading-tight scroll-reveal"
+          >
+            Naviguez en toute <span class="gradient-text">confiance.</span
+            ><br />Vérifiez avant de cliquer.
+          </h1>
+          <p
+            class="max-w-3xl mx-auto text-lg md:text-xl text-gray-600 mb-10 scroll-reveal"
+            style="transition-delay: 200ms"
+          >
+            Un doute sur un lien ? Analysez-le instantanément avec notre bouclier et
+            protégez-vous contre le phishing, les arnaques et les malwares.
+          </p>
+
+          <!-- =================================================================== -->
+          <!-- ============ MODULE D'ANALYSE INSTANTANÉE ============ -->
+          <!-- =================================================================== -->
+          <div
+            id="analyzer-container"
+            class="max-w-2xl mx-auto bg-white p-4 sm:p-6 rounded-2xl shadow-2xl shield-glow scroll-reveal"
+            style="transition-delay: 400ms"
+          >
+            <form
+              id="instant-analyzer-form"
+              class="flex flex-col sm:flex-row items-center gap-3"
+            >
+              <div class="relative w-full">
+                <i
+                  data-lucide="link"
+                  class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"
+                ></i>
+                <input
+                  type="url"
+                  id="url-input"
+                  placeholder="https://exemple.com"
+                  required
+                  class="w-full pl-12 pr-4 py-4 text-lg text-gray-700 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B4D8] focus:border-transparent transition"
+                />
+              </div>
+              <button
+                type="submit"
+                id="analyze-button"
+                class="w-full sm:w-auto flex-shrink-0 bg-gradient-to-r from-[#0077B6] to-[#00B4D8] text-white font-bold px-8 py-4 rounded-xl hover:scale-105 transition transform shadow-lg hover:shadow-blue-300 flex items-center justify-center space-x-2"
+              >
+                <i data-lucide="scan-line" class="w-6 h-6"></i>
+                <span>Analyser</span>
+              </button>
+            </form>
+            <div
+              id="analyzer-error"
+              class="text-red-500 text-sm mt-2 hidden"
+            ></div>
+
+            <!-- Zone des résultats -->
+            <div id="result-container" class="mt-6 text-left hidden">
+              <!-- État de chargement -->
+              <div id="loading-state" class="hidden">
+                <p
+                  class="text-lg font-semibold text-[#023E8A] text-center mb-3"
+                >
+                  Analyse en cours...
+                </p>
+                <div
+                  class="w-full bg-gray-200 rounded-full h-3 overflow-hidden"
+                >
+                  <div id="scan-progress" class="h-full rounded-full"></div>
+                </div>
+              </div>
+
+              <!-- Carte de résultat -->
+              <div id="result-card" class="p-6 rounded-2xl hidden">
+                <div class="flex items-start gap-4">
+                  <div id="result-icon" class="flex-shrink-0"></div>
+                  <div>
+                    <h3 id="result-title" class="text-2xl font-bold"></h3>
+                    <p id="result-message" class="mt-1 text-gray-600"></p>
+                  </div>
+                </div>
+
+                <!-- Le "Pont" vers l'inscription -->
+                <div
+                  id="bridge-cta"
+                  class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg text-center"
+                >
+                  <h4 class="font-bold text-[#023E8A]">
+                    Passez au niveau supérieur !
+                  </h4>
+                  <p class="text-sm text-gray-700 mt-1 mb-3">
+                    Créez un compte gratuit pour sauvegarder cette analyse,
+                    accéder à votre historique complet et débloquer des
+                    statistiques de sécurité détaillées.
+                  </p>
+                  <button
+                    id="bridge-register-button"
+                    class="bg-[#0077B6] text-white font-semibold px-6 py-2 rounded-full hover:bg-[#023E8A] transition shadow-md hover:shadow-lg text-sm"
+                  >
+                    Créer mon compte gratuit
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- =================================================================== -->
+          <!-- ================== FIN DU MODULE D'ANALYSE ================== -->
+          <!-- =================================================================== -->
+        </div>
+        <div
+          class="absolute -bottom-1/2 -left-1/4 -right-1/4 h-full bg-white rounded-t-full"
+          style="z-index: 5"
+        ></div>
+      </section>
+
+      <!-- Section Fonctionnement -->
+      <section id="how-it-works" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-[#023E8A] scroll-reveal">
+              La sécurité en 3 étapes simples
+            </h2>
+            <p
+              class="text-lg text-gray-500 mt-4 max-w-2xl mx-auto scroll-reveal"
+              style="transition-delay: 200ms"
+            >
+              Protégez-vous sans effort. Notre processus est conçu pour être
+              rapide, intuitif et transparent.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-12 text-center relative">
+            <div
+              class="hidden md:block absolute top-1/2 left-0 right-0 h-1 -mt-12"
+            >
+              <svg
+                width="100%"
+                height="100%"
+                viewBox="0 0 100 1"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M 0,0.5 L 100,0.5"
+                  stroke="#CAF0F8"
+                  stroke-width="4"
+                  stroke-dasharray="8 8"
+                ></path>
+              </svg>
+            </div>
+            <div class="scroll-reveal z-10">
+              <div
+                class="bg-gradient-to-br from-[#CAF0F8] to-[#ADE8F4] p-6 rounded-full inline-block mb-6 border-4 border-white shadow-lg"
+              >
+                <i data-lucide="scan-line" class="w-12 h-12 text-[#0077B6]"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#023E8A] mb-2">
+                1. Collez le lien
+              </h3>
+              <p class="text-gray-600">
+                Un doute sur un lien reçu par e-mail, SMS ou sur les réseaux
+                sociaux ? Copiez-le et collez-le dans notre analyseur.
+              </p>
+            </div>
+            <div class="scroll-reveal z-10" style="transition-delay: 200ms">
+              <div
+                class="bg-gradient-to-br from-[#CAF0F8] to-[#ADE8F4] p-6 rounded-full inline-block mb-6 border-4 border-white shadow-lg"
+              >
+                <i data-lucide="cpu" class="w-12 h-12 text-[#0077B6]"></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#023E8A] mb-2">
+                2. Analyse IA
+              </h3>
+              <p class="text-gray-600">
+                Notre technologie analyse l'URL en temps réel, la compare à des
+                millions de menaces connues et détecte les signaux suspects.
+              </p>
+            </div>
+            <div class="scroll-reveal z-10" style="transition-delay: 400ms">
+              <div
+                class="bg-gradient-to-br from-[#CAF0F8] to-[#ADE8F4] p-6 rounded-full inline-block mb-6 border-4 border-white shadow-lg"
+              >
+                <i
+                  data-lucide="shield-check"
+                  class="w-12 h-12 text-[#0077B6]"
+                ></i>
+              </div>
+              <h3 class="text-2xl font-bold text-[#023E8A] mb-2">
+                3. Verdict Clair
+              </h3>
+              <p class="text-gray-600">
+                Recevez un résultat instantané et facile à comprendre : Sûr,
+                Suspect ou Dangereux. Naviguez l'esprit tranquille.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Fonctionnalités -->
+      <section id="features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-[#023E8A] scroll-reveal">
+              Un bouclier intelligent à votre service
+            </h2>
+            <p
+              class="text-lg text-gray-500 mt-4 max-w-2xl mx-auto scroll-reveal"
+              style="transition-delay: 200ms"
+            >
+              Link-Shield va au-delà de la simple détection. Nous vous donnons
+              les moyens de comprendre et de maîtriser votre sécurité numérique.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="bg-white p-8 rounded-2xl shadow-lg card-hover scroll-reveal"
+            >
+              <i
+                data-lucide="bar-chart-3"
+                class="w-12 h-12 text-[#00B4D8] mb-4"
+              ></i>
+              <h3 class="text-xl font-bold text-[#023E8A] mb-2">
+                Tableau de Bord Personnel
+              </h3>
+              <p class="text-gray-600">
+                Visualisez votre historique d'analyses, suivez vos statistiques
+                et voyez combien de menaces vous avez évitées.
+              </p>
+            </div>
+            <div
+              class="bg-white p-8 rounded-2xl shadow-lg card-hover scroll-reveal"
+              style="transition-delay: 150ms"
+            >
+              <i
+                data-lucide="graduation-cap"
+                class="w-12 h-12 text-[#00B4D8] mb-4"
+              ></i>
+              <h3 class="text-xl font-bold text-[#023E8A] mb-2">
+                Explications Pédagogiques
+              </h3>
+              <p class="text-gray-600">
+                Ne vous contentez pas de savoir qu'un lien est dangereux.
+                Comprenez pourquoi, grâce à des explications claires générées
+                par l'IA.
+              </p>
+            </div>
+            <div
+              class="bg-white p-8 rounded-2xl shadow-lg card-hover scroll-reveal"
+              style="transition-delay: 300ms"
+            >
+              <i
+                data-lucide="mouse-pointer-click"
+                class="w-12 h-12 text-[#00B4D8] mb-4"
+              ></i>
+              <h3 class="text-xl font-bold text-[#023E8A] mb-2">
+                Plugin Navigateur
+              </h3>
+              <p class="text-gray-600">
+                Intégrez Link-Shield directement à votre navigateur pour une
+                protection en continu, sans même y penser.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section CTA Finale -->
+      <section id="cta" class="bg-white py-20">
+        <div class="container mx-auto px-6 text-center">
+          <div
+            class="max-w-3xl mx-auto bg-gradient-to-r from-[#03045E] via-[#023E8A] to-[#0077B6] rounded-2xl p-12 shadow-2xl scroll-reveal"
+          >
+            <h2 class="text-4xl font-bold text-white mb-4">
+              Prêt à reprendre le contrôle ?
+            </h2>
+            <p class="text-blue-200 text-lg mb-8">
+              La sécurité numérique ne devrait pas être compliquée. Créez votre
+              compte gratuit et rejoignez des milliers d'utilisateurs qui
+              naviguent plus sereinement.
+            </p>
+            <a
+              href="#"
+              id="cta-register-bottom"
+              class="bg-white text-[#0077B6] font-bold px-8 py-4 rounded-full hover:bg-blue-100 transition transform hover:scale-105"
+            >
+              Créer mon bouclier gratuit
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modals de Connexion/Inscription -->
+    <div
+      id="auth-overlay"
+      class="fixed inset-0 bg-black bg-opacity-70 z-[60] flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300"
+    >
+      <div class="relative w-full max-w-md">
+        <button
+          aria-label="btn"
+          id="close-auth"
+          class="absolute -top-12 right-0 text-white text-2xl hover:text-[#00B4D8] transition"
+        >
+          <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div
+          class="bg-white rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up"
+        >
+          <div class="flex border-b">
+            <button
+              id="login-tab"
+              class="flex-1 py-4 font-semibold text-gray-700 tab-active"
+            >
+              Connexion
+            </button>
+            <button
+              id="register-tab"
+              class="flex-1 py-4 font-semibold text-gray-700"
+            >
+              Inscription
+            </button>
+          </div>
+          <form id="login-form" class="p-6 space-y-5">
+            <div class="text-center mb-4">
+              <h3 class="text-2xl font-bold text-[#023E8A]">
+                Content de vous revoir
+              </h3>
+              <p class="text-gray-500 mt-1">
+                Entrez vos identifiants pour accéder à votre compte
+              </p>
+            </div>
+            <div class="relative">
+              <input
+                type="email"
+                id="login-email"
+                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#00B4D8]"
+                placeholder=" "
+                required
+              />
+              <label for="login-email" class="floating-label"
+                >Adresse e-mail</label
+              >
+              <i
+                data-lucide="mail"
+                class="absolute right-3 top-3 text-gray-400 w-5 h-5"
+              ></i>
+              <div
+                class="text-red-500 text-xs mt-1 error-message hidden"
+                id="login-email-error"
+              ></div>
+            </div>
+            <div class="relative">
+              <input
+                type="password"
+                id="login-password"
+                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#00B4D8]"
+                placeholder=" "
+                required
+              />
+              <label for="login-password" class="floating-label"
+                >Mot de passe</label
+              >
+              <i
+                data-lucide="lock"
+                class="absolute right-3 top-3 text-gray-400 w-5 h-5"
+              ></i>
+              <span
+                class="password-toggle absolute right-10 top-3 text-gray-400"
+                id="toggle-login-password"
+              >
+                <i data-lucide="eye" class="w-5 h-5"></i>
+              </span>
+              <div
+                class="text-red-500 text-xs mt-1 error-message hidden"
+                id="login-password-error"
+              ></div>
+            </div>
+            <div class="flex justify-between items-center">
+              <label class="flex items-center space-x-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  class="rounded text-[#00B4D8] focus:ring-[#00B4D8]"
+                />
+                <span class="text-sm text-gray-600">Se souvenir de moi</span>
+              </label>
+              <a href="#" class="text-sm text-[#0077B6] hover:underline"
+                >Mot de passe oublié?</a
+              >
+            </div>
+            <button
+              type="submit"
+              class="w-full bg-gradient-to-r from-[#0077B6] to-[#00B4D8] text-white py-3 rounded-lg font-semibold hover:opacity-90 transition shadow-md"
+            >
+              Se connecter
+            </button>
+          </form>
+          <form id="register-form" class="p-6 space-y-5 hidden">
+            <div class="text-center mb-4">
+              <h3 class="text-2xl font-bold text-[#023E8A]">Rejoignez-nous</h3>
+              <p class="text-gray-500 mt-1">
+                Créez votre compte pour commencer à sécuriser vos liens
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="relative">
+                <input
+                  type="text"
+                  id="register-firstname"
+                  class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#00B4D8]"
+                  placeholder=" "
+                  required
+                  minlength="2"
+                />
+                <label for="register-firstname" class="floating-label"
+                  >Prénom</label
+                >
+                <i
+                  data-lucide="user"
+                  class="absolute right-3 top-3 text-gray-400 w-5 h-5"
+                ></i>
+                <div
+                  class="text-red-500 text-xs mt-1 error-message hidden"
+                  id="register-firstname-error"
+                ></div>
+              </div>
+              <div class="relative">
+                <input
+                  type="text"
+                  id="register-lastname"
+                  class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#00B4D8]"
+                  placeholder=" "
+                  required
+                  minlength="2"
+                />
+                <label for="register-lastname" class="floating-label"
+                  >Nom</label
+                >
+                <i
+                  data-lucide="user"
+                  class="absolute right-3 top-3 text-gray-400 w-5 h-5"
+                ></i>                
+                <div
+                  class="text-red-500 text-xs mt-1 error-message hidden"
+                  id="register-lastname-error"
+                ></div>
+              </div>
+            </div>
+            <div class="relative">
+              <input
+                type="email"
+                id="register-email"
+                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#00B4D8]"
+                placeholder=" "
+                required
+              />
+              <label for="register-email" class="floating-label"
+                >Adresse e-mail</label
+              >
+              <i
+                data-lucide="mail"
+                class="absolute right-3 top-3 text-gray-400 w-5 h-5"
+              ></i>
+              <div
+                class="text-red-500 text-xs mt-1 error-message hidden"
+                id="register-email-error"
+              ></div>
+            </div>
+            <div class="relative">
+              <input
+                type="password"
+                id="register-password"
+                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#00B4D8]"
+                placeholder=" "
+                required
+                minlength="8"
+              />
+              <label for="register-password" class="floating-label"
+                >Mot de passe</label
+              >
+              <i
+                data-lucide="lock"
+                class="absolute right-3 top-3 text-gray-400 w-5 h-5"
+              ></i>
+              <span
+                class="password-toggle absolute right-10 top-3 text-gray-400"
+                id="toggle-register-password"
+              >
+                <i data-lucide="eye" class="w-5 h-5"></i>
+              </span>
+              <div
+                class="text-red-500 text-xs mt-1 error-message hidden"
+                id="register-password-error"
+              ></div>
+            </div>
+            <div class="relative">
+              <input
+                type="password"
+                id="register-confirm-password"
+                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-[#00B4D8]"
+                placeholder=" "
+                required
+              />
+              <label for="register-confirm-password" class="floating-label"
+                >Confirmer le mot de passe</label
+              >
+              <i
+                data-lucide="lock"
+                class="absolute right-3 top-3 text-gray-400 w-5 h-5"
+              ></i>
+              <div
+                class="text-red-500 text-xs mt-1 error-message hidden"
+                id="register-confirm-password-error"
+              ></div>
+            </div>
+            <label class="flex items-start space-x-2 cursor-pointer">
+              <input
+                type="checkbox"
+                id="register-terms"
+                class="rounded text-[#00B4D8] focus:ring-[#00B4D8] mt-1"
+                required
+              />
+              <span class="text-sm text-gray-600"
+                >J'accepte les
+                <a href="#" class="text-[#0077B6] hover:underline"
+                  >conditions d'utilisation</a
+                >
+                et la
+                <a href="#" class="text-[#0077B6] hover:underline"
+                  >politique de confidentialité</a
+                ></span
+              >
+            </label>
+            <div
+              class="text-red-500 text-xs mt-1 error-message hidden"
+              id="register-terms-error"
+            ></div>
+            <button
+              type="submit"
+              class="w-full bg-gradient-to-r from-[#0077B6] to-[#00B4D8] text-white py-3 rounded-lg font-semibold hover:opacity-90 transition shadow-md"
+            >
+              Créer un compte
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ======================= PIED DE PAGE ====================== -->
+    <!-- =================================================================== -->
+    <footer class="bg-white border-t border-gray-200">
+      <div class="container mx-auto px-6 py-12">
+        <div
+          class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left"
+        >
+          <!-- Colonne 1: Marque -->
+          <div class="md:col-span-1">
+            <div
+              class="flex items-center justify-center md:justify-start space-x-2 mb-4"
+            >
+              <i data-lucide="shield-check" class="text-[#00B4D8] w-8 h-8"></i>
+              <span class="text-2xl font-bold text-[#023E8A]">Link-Shield</span>
+            </div>
+            <p class="text-gray-500">
+              Sécuriser chaque clic pour un web plus sûr et plus confiant.
+            </p>
+          </div>
+
+          <!-- Colonne 2: Navigation -->
+          <div>
+            <h3 class="font-bold text-lg text-[#023E8A] mb-4">Navigation</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#features"
+                  class="text-gray-600 hover:text-[#0077B6] transition"
+                  >Fonctionnalités</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#how-it-works"
+                  class="text-gray-600 hover:text-[#0077B6] transition"
+                  >Comment ça marche</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-[#0077B6] transition"
+                  >À propos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-[#0077B6] transition"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Colonne 3: Légal -->
+          <div>
+            <h3 class="font-bold text-lg text-[#023E8A] mb-4">Légal</h3>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-[#0077B6] transition"
+                  >Conditions d'utilisation</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-[#0077B6] transition"
+                  >Politique de confidentialité</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-600 hover:text-[#0077B6] transition"
+                  >Gestion des cookies</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Colonne 4: Suivez-nous -->
+          <div>
+            <h3 class="font-bold text-lg text-[#023E8A] mb-4">Suivez-nous</h3>
+            <div class="flex justify-center md:justify-start space-x-4">
+              <a
+                href="#"
+                aria-label="WhatsApp"
+                class="text-gray-500 hover:text-[#00B4D8] transition"
+              >
+                <i data-lucide="message-circle" class="w-6 h-6"></i>
+              </a>
+              <a
+                href="#"
+                aria-label="Facebook"
+                class="text-gray-500 hover:text-[#00B4D8] transition"
+              >
+                <i data-lucide="facebook" class="w-6 h-6"></i>
+              </a>
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                class="text-gray-500 hover:text-[#00B4D8] transition"
+              >
+                <i data-lucide="linkedin" class="w-6 h-6"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ligne de séparation et copyright -->
+        <div
+          class="mt-12 pt-8 border-t border-gray-200 text-center text-gray-500 text-sm"
+        >
+          <p>&copy; 2025 Link-Shield. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/index.js"></script>
+  </body>
+</html>
