@@ -158,7 +158,7 @@ if (registerTab) registerTab.addEventListener('click', switchToRegister);
 // car la demande se concentrait sur l'analyseur, mais il se situerait normalement ici.
 
 // ====================================================================================
-// ======================= GESTION DE L'ANALYSEUR INSTANTANÉ =======================
+// ======================= GESTION DE L'ANALYSEUR INSTANTANÉ (AVEC API) =======================
 // ====================================================================================
 
 // --- Récupération des éléments du DOM pour l'analyseur ---
@@ -176,8 +176,8 @@ const resultTitle = document.getElementById('result-title');
 const resultMessage = document.getElementById('result-message');
 
 // --- Configuration des différents types de résultats ---
-// On crée un objet pour stocker les textes, icônes et styles pour chaque type de verdict.
-// Cela rend le code plus propre et plus facile à maintenir que d'avoir des 'if/else' partout.
+// Cet objet permet de mapper facilement un verdict reçu du serveur (ex: "safe")
+// avec le contenu à afficher sur l'interface.
 const resultTypes = {
   safe: {
     title: "Ce lien semble sûr",
@@ -204,69 +204,90 @@ analyzerForm.addEventListener('submit', (e) => {
   // On empêche le rechargement de la page, qui est le comportement par défaut d'un formulaire.
   e.preventDefault();
 
-  // --- Validation de l'URL ---
-  // On utilise la validation intégrée du navigateur pour les champs de type 'url'.
+  // --- Validation de l'URL côté client ---
   if (!urlInput.checkValidity()) {
     analyzerError.textContent = "Veuillez entrer une URL valide (ex: https://exemple.com).";
-    analyzerError.classList.remove('hidden'); // On affiche le message d'erreur
-    urlInput.classList.add('border-red-500', 'animate-shake'); // On met le champ en rouge et on le fait trembler
-    // On retire l'animation après 500ms pour qu'elle puisse se rejouer si l'utilisateur se trompe à nouveau.
+    analyzerError.classList.remove('hidden');
+    urlInput.classList.add('border-red-500', 'animate-shake');
     setTimeout(() => urlInput.classList.remove('animate-shake'), 500);
-    return; // On arrête l'exécution de la fonction ici.
+    return; // On arrête l'exécution ici si l'URL n'est pas valide.
   }
 
   // Si l'URL est valide, on s'assure que le message d'erreur est caché.
   analyzerError.classList.add('hidden');
   urlInput.classList.remove('border-red-500');
 
-  // --- Début de la simulation d'analyse ---
-
-  // 1. On prépare l'interface pour l'état de chargement.
-  resultContainer.classList.remove('hidden'); // On affiche la zone de résultat.
-  loadingState.classList.remove('hidden'); // On affiche la barre de chargement.
-  resultCard.classList.add('hidden'); // On s'assure que l'ancienne carte de résultat est cachée.
-  resultCard.classList.remove('visible'); // On retire la classe de visibilité pour l'animation.
-  analyzeButton.disabled = true; // On désactive le bouton pour éviter les clics multiples.
-  // On change le contenu du bouton pour montrer qu'une analyse est en cours.
+  // --- 1. Préparation de l'interface pour l'état de chargement ---
+  resultContainer.classList.remove('hidden');
+  loadingState.classList.remove('hidden');
+  resultCard.classList.add('hidden');
+  resultCard.classList.remove('visible');
+  analyzeButton.disabled = true;
   analyzeButton.innerHTML = '<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i><span>Analyse...</span>';
-  lucide.createIcons(); // On rafraîchit les icônes.
+  lucide.createIcons();
 
-  // 2. On simule une analyse qui prend du temps (2.5 secondes).
-  // Dans une vraie application, ici on ferait un appel à une API sur un serveur.
-  setTimeout(() => {
-    // --- Fin de la simulation, affichage des résultats ---
+  // --- 2. Appel à votre backend avec l'API Fetch ---
+  // C'est ici que la simulation est remplacée par un véritable appel réseau.
+  fetch('', { // L'URL de VOTRE propre serveur backend qui fera le pont.
+    method: 'POST', // On utilise la méthode POST car on envoie des données (l'URL).
+    headers: {
+      // On précise que le corps de la requête est au format JSON.
+      'Content-Type': 'application/json',
+    },
+    // On convertit un objet JavaScript en chaîne de caractères JSON pour l'envoyer.
+    body: JSON.stringify({ url: urlInput.value })
+  })
+    .then(response => {
+      // La première étape après l'appel est de vérifier si la réponse HTTP est un succès.
+      if (!response.ok) {
+        // Si le statut est une erreur (ex: 404, 500), on crée une erreur
+        // qui sera attrapée par le bloc .catch() plus bas.
+        throw new Error(`Erreur du serveur: ${response.status}`);
+      }
+      // Si la réponse est OK, on la convertit de JSON en objet JavaScript.
+      return response.json();
+    })
+    .then(data => {
+      // --- 3. Traitement de la réponse JSON reçue du serveur ---
+      // 'data' est maintenant un objet, par exemple : { verdict: 'dangerous' }
+      const resultKey = data.verdict; // On récupère la valeur du verdict.
+      const resultData = resultTypes[resultKey]; // On trouve les infos correspondantes dans notre objet de configuration.
 
-    // 3. On cache la barre de chargement.
-    loadingState.classList.add('hidden');
+      if (resultData) {
+        // 4. Mise à jour de l'interface avec les données réelles de l'API.
+        loadingState.classList.add('hidden'); // On cache le loader.
+        resultIcon.innerHTML = resultData.icon;
+        resultTitle.textContent = resultData.title;
+        resultMessage.textContent = resultData.message;
+        resultCard.className = `p-6 rounded-2xl ${resultData.cardClass}`;
+        lucide.createIcons(); // On rafraîchit les icônes.
 
-    // On choisit un type de résultat au hasard pour la démonstration.
-    const results = ['safe', 'suspicious', 'dangerous'];
-    const randomResultKey = results[Math.floor(Math.random() * results.length)];
-    const resultData = resultTypes[randomResultKey];
-
-    // 4. On met à jour le contenu de la carte de résultat avec les informations choisies.
-    resultIcon.innerHTML = resultData.icon;
-    resultTitle.textContent = resultData.title;
-    resultMessage.textContent = resultData.message;
-    // On met à jour les classes de la carte pour changer sa couleur de fond et de bordure.
-    resultCard.className = `p-6 rounded-2xl ${resultData.cardClass}`;
-    lucide.createIcons(); // On rafraîchit l'icône qu'on vient d'ajouter.
-
-    // 5. On affiche la carte de résultat avec une animation "pop".
-    resultCard.classList.remove('hidden');
-    setTimeout(() => {
-      // On ajoute la classe 'visible' qui déclenche la transition CSS (scale et opacity).
-      // Le petit délai de 50ms assure que le navigateur a le temps de traiter le 'remove("hidden")'
-      // avant d'appliquer la transition.
-      resultCard.classList.add('visible');
-    }, 50);
-
-    // 6. On réactive le bouton et on lui redonne son état initial.
-    analyzeButton.disabled = false;
-    analyzeButton.innerHTML = '<i data-lucide="scan-line" class="w-6 h-6"></i><span>Analyser</span>';
-    lucide.createIcons();
-
-  }, 2500); // Le délai de 2500ms (2.5 secondes).
+        // 5. Affichage de la carte de résultat avec l'animation.
+        resultCard.classList.remove('hidden');
+        setTimeout(() => {
+          resultCard.classList.add('visible');
+        }, 50);
+      } else {
+        // Si le serveur renvoie un verdict qu'on ne connaît pas.
+        throw new Error('Verdict non reconnu reçu du serveur.');
+      }
+    })
+    .catch(error => {
+      // --- Gestion centralisée des erreurs (réseau, serveur, JSON invalide, etc.) ---
+      console.error('Erreur lors de l\'analyse:', error); // Pour le débogage.
+      loadingState.classList.add('hidden'); // On s'assure de cacher le loader.
+      // On affiche un message d'erreur générique à l'utilisateur.
+      analyzerError.textContent = "Une erreur est survenue durant l'analyse. Veuillez réessayer.";
+      analyzerError.classList.remove('hidden');
+    })
+    .finally(() => {
+      // --- 6. Nettoyage final ---
+      // Ce bloc s'exécute TOUJOURS, que l'appel ait réussi ou échoué.
+      // C'est l'endroit parfait pour réactiver le bouton.
+      analyzeButton.disabled = false;
+      analyzeButton.innerHTML = '<i data-lucide="scan-line" class="w-6 h-6"></i><span>Analyser</span>';
+      lucide.createIcons();
+    });
 });
 
 // --- Amélioration de l'expérience utilisateur ---

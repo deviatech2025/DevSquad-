@@ -7,21 +7,7 @@
 -- -- Description : Ce script crée la structure complète de la base de données,
 -- --               incluant les tables, les clés primaires, les clés étrangères,
 -- --               les index et les contraintes pour un fonctionnement optimal.
--- =================================================================================
 
--- -----------------------------------------------------------------------------
--- -- Configuration de la session
--- -----------------------------------------------------------------------------
-SET NAMES utf8mb4;
-SET time_zone = '+00:00';
-SET foreign_key_checks = 0; -- Désactivation temporaire pour éviter les erreurs d'ordre de création
-
--- -----------------------------------------------------------------------------
--- -- Création de la base de données
--- -----------------------------------------------------------------------------
--- DROP DATABASE IF EXISTS `link_shield_db`; -- Optionnel : pour repartir de zéro
-CREATE DATABASE IF NOT EXISTS `link_shield_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `link_shield_db`;
 
 -- =================================================================================
 -- TABLE : utilisateurs
